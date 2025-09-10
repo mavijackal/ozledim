@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barışalım Mı?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            /* Gradyan mavi gökyüzü arka planı */
+            background: linear-gradient(to top, #87CEEB, #B0E0E6);
+        }
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-align: center; /* Başlığı ortala */
+            /* Mobil cihazlar için font boyutu küçültme */
+            font-size: 2em;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            flex-direction: column; /* Mobil için dikey hizalama */
+            gap: 30px; /* Mobil için dikey boşluk */
+        }
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            transition: transform 0.2s ease-in-out;
+            white-space: nowrap;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            /* Mobil buton boyutları */
+            width: 150px;
+            padding: 15px 0;
+        }
+        #no-btn {
+            background-color: #e74c3c;
+            position: relative;
+        }
+        #yes-btn {
+            background-color: #2ecc71;
+        }
+
+        /* Mobil cihazlar için medya sorgusu */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.5em; /* Başlığı daha da küçült */
+                margin-top: 50px; /* Yukarıdan boşluk ekle */
+            }
+            .container {
+                flex-direction: column; /* Butonları alt alta sırala */
+                gap: 20px;
+                height: auto;
+            }
+            .btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Seni çok özledim, barışalım mı?</h1>
+
+    <div class="container">
+        <button id="no-btn" class="btn">Hayır</button>
+        <a href="https://www.youtube.com/watch?v=kQje2ssObL8&ab_channel=Düşyeri" target="_blank" style="text-decoration: none;">
+            <button id="yes-btn" class="btn">Evet</button>
+        </a>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document = document.getElementById('yes-btn');
+
+        noBtn.addEventListener('mouseenter', () => {
+            noBtn.style.position = 'absolute';
+            moveNoButton();
+        });
+
+        function moveNoButton() {
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            const noBtnWidth = noBtn.offsetWidth;
+            const noBtnHeight = noBtn.offsetHeight;
+            const yesBtnRect = yesBtn.getBoundingClientRect();
+
+            let newX, newY;
+            let collision = true;
+
+            while (collision) {
+                newX = Math.random() * (viewportWidth - noBtnWidth);
+                newY = Math.random() * (viewportHeight - noBtnHeight);
+
+                const noBtnRect = {
+                    left: newX,
+                    top: newY,
+                    right: newX + noBtnWidth,
+                    bottom: newY + noBtnHeight
+                };
+
+                collision = !(
+                    noBtnRect.right < yesBtnRect.left ||
+                    noBtnRect.left > yesBtnRect.right ||
+                    noBtnRect.bottom < yesBtnRect.top ||
+                    noBtnRect.top > yesBtnRect.bottom
+                );
+            }
+
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        }
+    </script>
+
+</body>
+</html>
